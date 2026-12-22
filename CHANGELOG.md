@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.5.3] - 2026-12-22
+
+### Fixed
+- **Backdrop on React Native 0.85+**: The backdrop no longer collapses to zero size on React Native 0.85 and later, where `StyleSheet.absoluteFillObject` was removed
+  - The backdrop now uses an explicit absolute fill, so it dims the screen and closes the sheet on tap again
+  - Works the same on every supported React Native version and keeps following rotation
+
 ## [2.5.2] - 2026-05-07
 
 ### Added
