@@ -274,17 +274,24 @@ const ModalSheet = forwardRef<ModalSheetRef, ModalSheetProps>(
 
     useImperativeHandle(ref, () => modalSheetRef, [modalSheetRef]);
 
-    // Register/unregister modal with context provider
+    // Register with the context provider only while visible, so dismiss() targets
+    // the last modal that is still open. Re-registering an open modal updates its
+    // ref but keeps its position in the order.
     useEffect(() => {
-      if (modalSheetContext && modalIdRef.current) {
+      if (modalSheetContext && visible) {
         modalSheetContext.registerModal(modalIdRef.current, modalSheetRef);
-
-        return () => {
-          modalSheetContext.unregisterModal(modalIdRef.current);
-        };
       }
-      return undefined;
-    }, [modalSheetContext, modalSheetRef]);
+    }, [modalSheetContext, visible, modalSheetRef]);
+
+    // Unregister on close or unmount only, not whenever modalSheetRef changes
+    useEffect(() => {
+      if (!modalSheetContext || !visible) return undefined;
+
+      const modalId = modalIdRef.current;
+      return () => {
+        modalSheetContext.unregisterModal(modalId);
+      };
+    }, [modalSheetContext, visible]);
 
     // Reset animation values when modal is not visible
     useEffect(() => {
