@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.5.4] - 2026-12-25
+
+### Fixed
+- **`dismiss()` with Stacked Sheets**: Calling `dismiss()` from `useModalSheet` again now closes the next open sheet, instead of doing nothing after the top sheet was closed
+
 ## [2.5.3] - 2026-12-22
 
 ### Fixed
